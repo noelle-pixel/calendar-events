@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Events Radar — May & June 2026</title>
+<style>
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #FAF9F5;
+    --surface: #FFFFFF;
+    --surface-2: #F2EFE6;
+    --border: #E5E1D4;
+    --border-strong: #C9C4B3;
+    --text: #1F1E1B;
+    --text-2: #6B6A63;
+    --text-3: #9C9A8F;
+    --accent: #1F1E1B;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --cat-raidical-bg: #CECBF6;
+    --cat-raidical-fg: #26215C;
+    --cat-3a-bg:       #9FE1CB;
+    --cat-3a-fg:       #04342C;
+    --cat-both-bg:     #FAC775;
+    --cat-both-fg:     #412402;
+
+    --rel-high-fg:   #A32D2D;
+    --rel-medium-fg: #BA7517;
+    --rel-low-fg:    #888780;
+
+    --shadow-sm: 0 1px 2px rgba(20,18,12,0.04);
+    --shadow-md: 0 4px 14px rgba(20,18,12,0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .hero p { font-size: 14px; color: var(--text-2); margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .stat { background: var(--surface-2); border-radius: var(--radius-md); padding: 12px 14px; }
+  .stat-l { font-size: 12px; color: var(--text-2); }
+  .stat-v { font-size: 22px; font-weight: 600; margin-top: 2px; letter-spacing: -0.01em; }
+
+  .legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: var(--text-2); align-items: center; }
+  .legend-grp { display: flex; gap: 12px; align-items: center; }
+  .legend-i { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .divider { width: 1px; height: 16px; background: var(--border); }
+  .bang { font-weight: 700; letter-spacing: -0.5px; }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 18px; padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .label { font-size: 12px; color: var(--text-2); margin-right: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .chip {
+    font-size: 12px; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: transparent;
+    cursor: pointer; color: var(--text); font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: var(--text); }
+  .chip.active { border-color: transparent; }
+  .chip[data-key="raidical"].active { background: var(--cat-raidical-bg); color: var(--cat-raidical-fg); }
+  .chip[data-key="3a"].active       { background: var(--cat-3a-bg);       color: var(--cat-3a-fg); }
+  .chip[data-key="both"].active     { background: var(--cat-both-bg);     color: var(--cat-both-fg); }
+  .chip[data-key="high"].active,
+  .chip[data-key="medium"].active,
+  .chip[data-key="low"].active { background: var(--accent); color: var(--surface); }
+  .chip[data-key="free"].active { background: #D6EFD8; color: #1F4D2E; }
+  .chip[data-key="paid"].active { background: #F7DDC1; color: #6B3A0F; }
+
+  .views { display: flex; border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; margin-left: auto; }
+  .view-btn { padding: 7px 14px; font-size: 12px; background: transparent; border: 0; cursor: pointer; color: var(--text-2); font-family: inherit; }
+  .view-btn.active { background: var(--accent); color: var(--surface); font-weight: 500; }
+
+  .add-btn {
+    padding: 7px 14px; font-size: 12px; border-radius: var(--radius-md);
+    border: 1px solid var(--accent); background: var(--accent); color: var(--surface);
+    cursor: pointer; font-family: inherit; font-weight: 500;
+  }
+  .add-btn:hover { opacity: 0.88; }
+
+  .saving { font-size: 11px; color: var(--text-3); margin-left: 4px; }
+
+  /* ---------- Nav ---------- */
+  .nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 4px; }
+  .nav h2 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .nav-btns { display: flex; gap: 8px; }
+  .nav-btn, .today-btn {
+    height: 32px; padding: 0 12px; min-width: 32px;
+    border-radius: var(--radius-md); border: 1px solid var(--border-strong);
+    background: var(--surface); cursor: pointer; font-family: inherit;
+    color: var(--text); font-size: 14px;
+  }
+  .nav-btn:hover, .today-btn:hover { border-color: var(--text); }
+
+  /* ---------- Month grid ---------- */
+  .month {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: var(--radius-md); overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .dow { background: var(--surface-2); padding: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); text-align: center; font-weight: 500; }
+  .cell {
+    background: var(--surface); min-height: 110px; padding: 8px;
+    display: flex; flex-direction: column; gap: 3px; cursor: pointer;
+  }
+  .cell.dim { background: var(--surface-2); }
+  .cell:hover { background: #F8F5EC; }
+  .cell.dim:hover { background: #ECE8DA; }
+  .day { font-size: 12px; color: var(--text-2); margin-bottom: 4px; font-weight: 500; }
+  .cell.today .day-num {
+    background: var(--accent); color: var(--surface);
+    border-radius: 999px; width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 600;
+  }
+  .evt {
+    font-size: 11.5px; padding: 3px 7px; border-radius: 5px; line-height: 1.3;
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    overflow: hidden;
+  }
+  .evt-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .evt-bang { font-weight: 700; flex-shrink: 0; letter-spacing: -0.5px; }
+  .evt.cat-raidical { background: var(--cat-raidical-bg); color: var(--cat-raidical-fg); }
+  .evt.cat-3a       { background: var(--cat-3a-bg);       color: var(--cat-3a-fg); }
+  .evt.cat-both     { background: var(--cat-both-bg);     color: var(--cat-both-fg); }
+  .more { font-size: 11px; color: var(--text-2); padding-left: 4px; }
+
+  /* ---------- Week grid ---------- */
+  .week {
+    display: grid; grid-template-columns: 56px repeat(7, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: var(--radius-md); overflow: hidden;
+  }
+  .wh { background: var(--surface-2); padding: 10px 6px; font-size: 11px; text-align: center; color: var(--text-2); }
+  .wh-num { font-size: 20px; color: var(--text); font-weight: 600; margin-top: 2px; }
+  .wh-num.today-num { color: var(--accent); }
+  .wc { background: var(--surface); min-height: 80px; padding: 6px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+  .wc:hover { background: #F8F5EC; }
+  .wt { background: var(--surface-2); padding: 8px; font-size: 11px; color: var(--text-2); text-align: center; }
+
+  /* ---------- List ---------- */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .list-grp { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); margin-top: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-weight: 500; }
+  .list-grp:first-child { margin-top: 0; }
+  .row {
+    display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center;
+    padding: 12px 14px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    cursor: pointer; transition: border-color 0.15s ease;
+  }
+  .row:hover { border-color: var(--border-strong); }
+  .row-d { text-align: center; }
+  .row-dn { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .row-dm { font-size: 10px; text-transform: uppercase; color: var(--text-2); letter-spacing: 0.06em; }
+  .row-th { display: flex; align-items: center; gap: 8px; }
+  .row-t { font-size: 14px; font-weight: 500; }
+  .row-bang { font-size: 14px; font-weight: 700; letter-spacing: -1px; }
+  .row-bang.high   { color: var(--rel-high-fg); }
+  .row-bang.medium { color: var(--rel-medium-fg); }
+  .row-bang.low    { color: var(--rel-low-fg); }
+  .row-m { font-size: 12px; color: var(--text-2); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill { font-size: 10px; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+  .pill.cat-raidical { background: var(--cat-raidical-bg); color: var(--cat-raidical-fg); }
+  .pill.cat-3a       { background: var(--cat-3a-bg);       color: var(--cat-3a-fg); }
+  .pill.cat-both     { background: var(--cat-both-bg);     color: var(--cat-both-fg); }
+  .row-link { color: #2452A8; text-decoration: none; }
+  .row-link:hover { text-decoration: underline; }
+  .row-arrow { font-size: 20px; color: var(--text-3); }
+  .empty { padding: 60px 20px; text-align: center; color: var(--text-2); font-size: 14px; }
+
+  /* ---------- Modal ---------- */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(20,18,12,0.45);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+    padding: 20px;
+  }
+  .modal {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 22px; width: 100%; max-width: 460px;
+    border: 1px solid var(--border); box-shadow: var(--shadow-md);
+  }
+  .modal h3 { font-size: 17px; font-weight: 600; margin: 0 0 14px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--text-2); margin-bottom: 5px; font-weight: 500; }
+  .field input, .field select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); font-family: inherit; font-size: 13px;
+    background: var(--surface); color: var(--text);
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .btn-d { background: transparent; color: var(--rel-high-fg); border: 1px solid var(--border-strong); padding: 7px 14px; border-radius: var(--radius-md); font-size: 13px; cursor: pointer; font-family: inherit; margin-right: auto; }
+  .btn-c { background: transparent; border: 1px solid var(--border-strong); padding: 7px 14px; border-radius: var(--radius-md); font-size: 13px; cursor: pointer; font-family: inherit; color: var(--text); }
+  .btn-s { background: var(--accent); color: var(--surface); border: 0; padding: 7px 16px; border-radius: var(--radius-md); font-size: 13px; cursor: pointer; font-family: inherit; font-weight: 500; }
+  .btn-d:hover, .btn-c:hover { border-color: var(--text); }
+  .btn-s:hover { opacity: 0.88; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 720px) {
+    .page { padding: 16px 12px 60px; }
+    .hero { padding: 18px; }
+    .hero h1 { font-size: 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .controls { padding: 10px; }
+    .views { margin-left: 0; width: 100%; }
+    .view-btn { flex: 1; }
+    .cell { min-height: 80px; padding: 5px; }
+    .day { font-size: 11px; }
+    .evt { font-size: 10.5px; padding: 2px 5px; }
+    .week { grid-template-columns: 40px repeat(7, 1fr); }
+    .wh-num { font-size: 16px; }
+    .row { grid-template-columns: 50px 1fr auto; gap: 10px; padding: 10px; }
+    .row-dn { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <h1>May & June 2026 — events radar</h1>
+    <p>Color = team (Raidical / 3A / Both). Exclamation marks = relevance: <span class="bang">!!!</span> high, <span class="bang">!!</span> medium, <span class="bang">!</span> low. Click any event to edit, click an empty cell to add.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-l">Total events</div><div class="stat-v" id="s-total">0</div></div>
+      <div class="stat"><div class="stat-l">High relevance</div><div class="stat-v" id="s-high">0</div></div>
+      <div class="stat"><div class="stat-l">Free to attend</div><div class="stat-v" id="s-free">0</div></div>
+      <div class="stat"><div class="stat-l">Showing</div><div class="stat-v" id="s-shown">0</div></div>
+    </div>
+    <div class="legend">
+      <div class="legend-grp">
+        <div class="legend-i"><span class="sw" style="background:var(--cat-raidical-bg)"></span>Raidical</div>
+        <div class="legend-i"><span class="sw" style="background:var(--cat-3a-bg)"></span>3A</div>
+        <div class="legend-i"><span class="sw" style="background:var(--cat-both-bg)"></span>Both</div>
+      </div>
+      <div class="divider"></div>
+      <div class="legend-grp">
+        <div class="legend-i"><span class="bang" style="color:var(--rel-high-fg)">!!!</span>High</div>
+        <div class="legend-i"><span class="bang" style="color:var(--rel-medium-fg)">!!</span>Medium</div>
+        <div class="legend-i"><span class="bang" style="color:var(--rel-low-fg)">!</span>Low</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="group">
+      <span class="label">Team</span>
+      <button class="chip active" data-filter="cat" data-key="raidical">Raidical</button>
+      <button class="chip active" data-filter="cat" data-key="3a">3A</button>
+      <button class="chip active" data-filter="cat" data-key="both">Both</button>
+    </div>
+    <div class="group">
+      <span class="label">Relevance</span>
+      <button class="chip active" data-filter="rel" data-key="high">!!! High</button>
+      <button class="chip active" data-filter="rel" data-key="medium">!! Medium</button>
+      <button class="chip active" data-filter="rel" data-key="low">! Low</button>
+    </div>
+    <div class="group">
+      <span class="label">Cost</span>
+      <button class="chip active" data-filter="cost" data-key="free">Free</button>
+      <button class="chip active" data-filter="cost" data-key="paid">Paid</button>
+    </div>
+    <button class="add-btn" id="add-btn">+ Add event</button>
+    <div class="views">
+      <button class="view-btn active" data-view="month">Month</button>
+      <button class="view-btn" data-view="week">Week</button>
+      <button class="view-btn" data-view="list">List</button>
+    </div>
+    <span class="saving" id="saving"></span>
+  </div>
+
+  <div class="nav">
+    <h2 id="period">May 2026</h2>
+    <div class="nav-btns">
+      <button class="today-btn" id="today-btn">Today</button>
+      <button class="nav-btn" id="prev-btn">‹</button>
+      <button class="nav-btn" id="next-btn">›</button>
+    </div>
+  </div>
+
+  <div id="cal"></div>
+  <div id="modal-mount"></div>
+</div>
+
+<script>
+(function(){
+  const SEED = [
+    {id:'e1',  title:'Project Europe 1 year',                       date:'2026-05-06', cat:'3a',       rel:'high',   cost:'Free',                            link:''},
+    {id:'e2',  title:'Encode AI Demo Night 2.0',                    date:'2026-05-06', cat:'3a',       rel:'low',    cost:'Free',                            link:''},
+    {id:'e3',  title:'Junior VC Drinks — Pub Quiz',                 date:'2026-05-12', cat:'3a',       rel:'medium', cost:'Free',                            link:''},
+    {id:'e4',  title:'The Founder Mixer (LVCW Side Event)',         date:'2026-05-12', cat:'both',     rel:'low',    cost:'Free',                            link:''},
+    {id:'e5',  title:'Confluence: Where Worlds Collide',            date:'2026-05-12', cat:'raidical', rel:'high',   cost:'£17.00',                          link:''},
+    {id:'e6',  title:'CityVentures May Demo Night',                 date:'2026-05-13', cat:'both',     rel:'medium', cost:'Free',                            link:''},
+    {id:'e7',  title:'London | Claude Code Curious #5',             date:'2026-05-13', cat:'raidical', rel:'medium', cost:'Free',                            link:''},
+    {id:'e8',  title:'Creative AI Meetup: May Edition',             date:'2026-05-13', cat:'both',     rel:'low',    cost:'Free',                            link:''},
+    {id:'e18', title:'The Investor Mixer (LVCW Side Event)',        date:'2026-05-13', cat:'3a',       rel:'medium', cost:'Free',                            link:'https://luma.com/vcinvestors?tk=YUbuzM'},
+    {id:'e9',  title:'Ignite London Founder Conversations',         date:'2026-05-14', cat:'both',     rel:'medium', cost:'Free',                            link:''},
+    {id:'e10', title:'Oxford All-Female Hackathon',                 date:'2026-05-15', cat:'raidical', rel:'high',   cost:'Transport only',                  link:''},
+    {id:'e11', title:'Google I/O Watch Party + AIDevCamp',          date:'2026-05-19', cat:'raidical', rel:'low',    cost:'Free',                            link:''},
+    {id:'e12', title:'Latitude59',                                  date:'2026-05-20', endDate:'2026-05-22', cat:'both', rel:'low', cost:'€399 (ask Kai for discount)', link:''},
+    {id:'e13', title:'Vibe coding @ Science Museum (ElevenLabs)',   date:'2026-05-22', cat:'raidical', rel:'low',    cost:'Free',                            link:''},
+    {id:'e14', title:'Warm Intros... VCMG style',                   date:'2026-05-28', cat:'3a',       rel:'high',   cost:'Free',                            link:''},
+    {id:'e15', title:'London Tech Week',                            date:'2026-06-08', endDate:'2026-06-12', cat:'both', rel:'high', cost:'£95 or £799',     link:''},
+    {id:'e16', title:'DLD Health',                                  date:'2026-06-12', cat:'3a',       rel:'medium', cost:'Free',                            link:''},
+    {id:'e17', title:'Viva Tech',                                   date:'2026-06-17', endDate:'2026-06-20', cat:'both', rel:'high', cost:'€830',           link:''}
+  ];
+
+  const STORAGE_KEY = 'events-calendar-standalone-v1';
+  let events = [];
+  let view = 'month';
+  let cursor = new Date(2026, 4, 1); // May 2026
+  const today = new Date();
+  const filters = { cat: new Set(['raidical','3a','both']), rel: new Set(['high','medium','low']), cost: new Set(['free','paid']) };
+  let saveTimer = null;
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const fmtMonth = d => d.toLocaleString('en-GB',{month:'long',year:'numeric'});
+  const pad = n => String(n).padStart(2,'0');
+  const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const sameDay = (a,b) => a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+  const parseISO = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+  function bangs(rel){ return rel === 'high' ? '!!!' : rel === 'medium' ? '!!' : '!'; }
+  function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function load(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) { events = JSON.parse(raw); return; }
+    } catch(e) {}
+    events = SEED.slice();
+    save();
+  }
+  function save(){
+    clearTimeout(saveTimer);
+    const el = $('#saving');
+    el.textContent = 'Saving…';
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+        el.textContent = 'Saved';
+        setTimeout(() => { if (el.textContent === 'Saved') el.textContent = ''; }, 1500);
+      } catch(e) { el.textContent = 'Save failed'; }
+    }, 200);
+  }
+
+  function eventDates(e){
+    const start = parseISO(e.date);
+    const end = e.endDate ? parseISO(e.endDate) : start;
+    const out = []; const cur = new Date(start);
+    while (cur <= end) { out.push(new Date(cur)); cur.setDate(cur.getDate()+1); }
+    return out;
+  }
+  function isFree(e){
+    const c = (e.cost || '').trim().toLowerCase();
+    return c === '' || c === 'free' || c === 'no' || c === 'transport only' || c === 'mention';
+  }
+  function filtered(){
+    return events.filter(e =>
+      filters.cat.has(e.cat) &&
+      filters.rel.has(e.rel) &&
+      filters.cost.has(isFree(e) ? 'free' : 'paid')
+    );
+  }
+  function eventsOnDay(d){ return filtered().filter(e => eventDates(e).some(ed => sameDay(ed, d))); }
+  function relSortKey(rel){ return rel === 'high' ? 0 : rel === 'medium' ? 1 : 2; }
+
+  function updateStats(){
+    $('#s-total').textContent = events.length;
+    $('#s-high').textContent = events.filter(e => e.rel === 'high').length;
+    $('#s-free').textContent = events.filter(isFree).length;
+    $('#s-shown').textContent = filtered().length;
+  }
+
+  function renderMonth(){
+    const cal = $('#cal');
+    $('#period').textContent = fmtMonth(cursor);
+    const y = cursor.getFullYear(), m = cursor.getMonth();
+    const first = new Date(y, m, 1);
+    const startDow = (first.getDay() + 6) % 7;
+    const start = new Date(y, m, 1 - startDow);
+    const dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    let html = '<div class="month">';
+    dows.forEach(d => html += `<div class="dow">${d}</div>`);
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const dim = d.getMonth() !== m;
+      const isToday = sameDay(d, today);
+      const evs = eventsOnDay(d).slice().sort((a,b) => relSortKey(a.rel) - relSortKey(b.rel));
+      html += `<div class="cell ${dim?'dim':''} ${isToday?'today':''}" data-date="${isoDate(d)}">`;
+      html += `<div class="day"><span class="day-num">${d.getDate()}</span></div>`;
+      evs.slice(0,3).forEach(e => {
+        html += `<div class="evt cat-${e.cat}" data-id="${e.id}" title="${escapeHtml(e.title)} (${bangs(e.rel)})"><span class="evt-bang">${bangs(e.rel)}</span><span class="evt-text">${escapeHtml(e.title)}</span></div>`;
+      });
+      if (evs.length > 3) html += `<div class="more">+${evs.length-3} more</div>`;
+      html += '</div>';
+    }
+    html += '</div>';
+    cal.innerHTML = html;
+  }
+
+  function renderWeek(){
+    const cal = $('#cal');
+    const dow = (cursor.getDay() + 6) % 7;
+    const start = new Date(cursor); start.setDate(cursor.getDate() - dow);
+    const end = new Date(start); end.setDate(start.getDate() + 6);
+    $('#period').textContent = `${start.toLocaleDateString('en-GB',{day:'numeric',month:'short'})} – ${end.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;
+    const dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    let html = '<div class="week">';
+    html += '<div class="wh"></div>';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const isToday = sameDay(d, today);
+      html += `<div class="wh">${dows[i]}<div class="wh-num ${isToday?'today-num':''}">${d.getDate()}</div></div>`;
+    }
+    html += '<div class="wt">All day</div>';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const evs = eventsOnDay(d).slice().sort((a,b) => relSortKey(a.rel) - relSortKey(b.rel));
+      html += `<div class="wc" data-date="${isoDate(d)}">`;
+      evs.forEach(e => {
+        html += `<div class="evt cat-${e.cat}" data-id="${e.id}"><span class="evt-bang">${bangs(e.rel)}</span><span class="evt-text">${escapeHtml(e.title)}</span></div>`;
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    cal.innerHTML = html;
+  }
+
+  function renderList(){
+    const cal = $('#cal');
+    $('#period').textContent = 'All upcoming events';
+    const list = filtered().slice().sort((a,b) => a.date.localeCompare(b.date));
+    if (list.length === 0) { cal.innerHTML = '<div class="empty">No events match the current filters.</div>'; return; }
+    let html = '<div class="list">';
+    let curMonth = '';
+    list.forEach(e => {
+      const d = parseISO(e.date);
+      const mLabel = d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+      if (mLabel !== curMonth) { html += `<div class="list-grp">${mLabel}</div>`; curMonth = mLabel; }
+      const dn = d.getDate();
+      const dm = d.toLocaleDateString('en-GB',{month:'short'});
+      const endStr = e.endDate ? ` – ${parseISO(e.endDate).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}` : '';
+      const catLabel = e.cat === '3a' ? '3A' : (e.cat.charAt(0).toUpperCase() + e.cat.slice(1));
+      const linkHtml = e.link ? `<a class="row-link" href="${escapeHtml(e.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">link ↗</a>` : '';
+      html += `<div class="row" data-id="${e.id}">`;
+      html += `<div class="row-d"><div class="row-dn">${dn}${endStr ? '+' : ''}</div><div class="row-dm">${dm}</div></div>`;
+      html += `<div><div class="row-th"><span class="row-bang ${e.rel}">${bangs(e.rel)}</span><span class="row-t">${escapeHtml(e.title)}</span></div><div class="row-m"><span class="pill cat-${e.cat}">${catLabel}</span><span>${escapeHtml(e.cost || 'Free')}</span>${endStr ? '<span>runs to '+endStr.replace(' – ','') +'</span>' : ''}${linkHtml}</div></div>`;
+      html += `<div class="row-arrow">›</div>`;
+      html += '</div>';
+    });
+    html += '</div>';
+    cal.innerHTML = html;
+  }
+
+  function render(){
+    if (view === 'month') renderMonth();
+    else if (view === 'week') renderWeek();
+    else renderList();
+    updateStats();
+  }
+
+  function openModal(id, prefilledDate){
+    const e = id ? events.find(x => x.id === id) : { title:'', date: prefilledDate || isoDate(today), endDate:'', cat:'raidical', rel:'medium', cost:'', link:'' };
+    if (!e) return;
+    const mount = $('#modal-mount');
+    mount.innerHTML = `
+      <div class="modal-bg">
+        <div class="modal">
+          <h3>${id ? 'Edit event' : 'Add event'}</h3>
+          <div class="field"><label>Title</label><input id="m-title" value="${escapeHtml(e.title)}" /></div>
+          <div class="field-row">
+            <div class="field"><label>Start date</label><input type="date" id="m-date" value="${e.date}" /></div>
+            <div class="field"><label>End date (optional)</label><input type="date" id="m-end" value="${e.endDate||''}" /></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Team</label><select id="m-cat"><option value="raidical"${e.cat==='raidical'?' selected':''}>Raidical</option><option value="3a"${e.cat==='3a'?' selected':''}>3A</option><option value="both"${e.cat==='both'?' selected':''}>Both</option></select></div>
+            <div class="field"><label>Relevance</label><select id="m-rel"><option value="high"${e.rel==='high'?' selected':''}>!!! High</option><option value="medium"${e.rel==='medium'?' selected':''}>!! Medium</option><option value="low"${e.rel==='low'?' selected':''}>! Low</option></select></div>
+          </div>
+          <div class="field"><label>Cost</label><input id="m-cost" placeholder="Free, £25, €399…" value="${escapeHtml(e.cost||'')}" /></div>
+          <div class="field"><label>Link</label><input id="m-link" placeholder="https://…" value="${escapeHtml(e.link||'')}" /></div>
+          <div class="modal-actions">
+            ${id ? '<button class="btn-d" id="m-delete">Delete</button>' : ''}
+            <button class="btn-c" id="m-cancel">Cancel</button>
+            <button class="btn-s" id="m-save">Save</button>
+          </div>
+        </div>
+      </div>`;
+    $('#m-cancel').onclick = () => mount.innerHTML = '';
+    if ($('#m-delete')) $('#m-delete').onclick = () => {
+      events = events.filter(x => x.id !== id);
+      save(); mount.innerHTML = ''; render();
+    };
+    $('#m-save').onclick = () => {
+      const newEv = {
+        id: id || ('e' + Date.now()),
+        title: $('#m-title').value.trim() || 'Untitled',
+        date: $('#m-date').value,
+        endDate: $('#m-end').value || undefined,
+        cat: $('#m-cat').value,
+        rel: $('#m-rel').value,
+        cost: $('#m-cost').value.trim(),
+        link: $('#m-link').value.trim()
+      };
+      if (id) {
+        const idx = events.findIndex(x => x.id === id);
+        events[idx] = newEv;
+      } else events.push(newEv);
+      save(); mount.innerHTML = ''; render();
+    };
+  }
+
+  function shiftCursor(dir){
+    if (view === 'month') cursor.setMonth(cursor.getMonth() + dir);
+    else if (view === 'week') cursor.setDate(cursor.getDate() + 7*dir);
+    render();
+  }
+
+  document.body.addEventListener('click', ev => {
+    const t = ev.target;
+    const chip = t.closest('.chip');
+    if (chip) {
+      const f = chip.dataset.filter, k = chip.dataset.key;
+      if (filters[f].has(k)) filters[f].delete(k); else filters[f].add(k);
+      chip.classList.toggle('active');
+      render();
+      return;
+    }
+    const vBtn = t.closest('.view-btn');
+    if (vBtn) {
+      view = vBtn.dataset.view;
+      $$('.view-btn').forEach(b => b.classList.toggle('active', b === vBtn));
+      render();
+      return;
+    }
+    if (t.id === 'prev-btn') return shiftCursor(-1);
+    if (t.id === 'next-btn') return shiftCursor(1);
+    if (t.id === 'today-btn') { cursor = new Date(today); render(); return; }
+    if (t.id === 'add-btn') return openModal(null);
+    if (t.classList && t.classList.contains('modal-bg')) { $('#modal-mount').innerHTML = ''; return; }
+    const evtEl = t.closest('.evt, .row');
+    if (evtEl && evtEl.dataset.id) { ev.stopPropagation(); openModal(evtEl.dataset.id); return; }
+    const cell = t.closest('.cell, .wc');
+    if (cell && cell.dataset.date) openModal(null, cell.dataset.date);
+  });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
